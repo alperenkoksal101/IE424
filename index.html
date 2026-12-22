@@ -407,16 +407,12 @@ textarea{width:100%;border:1px solid var(--edge);border-radius:8px;background:va
 @media(max-width:640px){
  .box{padding:16px}.box>.sh:first-child{margin:-16px -16px 16px;padding:12px 16px}
  .why dl{grid-template-columns:minmax(0,1fr);gap:0}.why dd{margin-bottom:8px}
- .side{padding:8px 8px 6px;gap:6px}.brand{font-size:18px}.brand .logo{width:24px;height:24px}
- .nav a{padding:4px 0}.nav a .ic{width:20px;height:20px}
+ .brand{font-size:18px}.brand .logo{width:24px;height:24px}
  .top{padding:10px 16px;gap:4px 14px}.top>div:first-child{flex:1 1 calc(100% - 110px)}.top h1{font-size:24px}.top .sub,.shift .ic{display:none}
  .top .meta{display:contents}.top .shift{order:2;font-size:16px}.top .state{order:3;font-size:16px}.top .state:empty{display:none}
- .gantt{--lw:104px;min-width:640px}
- .ln,.lane.sg span{position:sticky;left:0;margin-left:calc(-1*var(--lw));width:var(--lw);background:var(--bg);z-index:3}
- .ln{font-size:14px;line-height:1.05;height:39px;padding-right:6px}.lane.sg span{display:block;top:0;height:27px;line-height:27px}
+
  #view{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- #view::after,.scroll::before{content:"Swipe sideways to see more \2192";display:block;grid-column:1/-1;font-size:14px;color:var(--mut)}
- #view+.scroll::before{content:none}
+
  .act{margin-left:-16px;margin-right:-16px;padding:10px 16px;z-index:2}
  .tl{grid-template-columns:minmax(0,1fr)}.tl>span{padding-top:0}
  .pres{grid-template-columns:minmax(0,1fr)}
@@ -436,13 +432,120 @@ textarea{width:100%;border:1px solid var(--edge);border-radius:8px;background:va
 }
 
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* phone-only parts: the menu and assistant buttons, the batch lists under each station, the "goes to" line on the map */
+.pb,.pbg,.gls,.pnx{display:none}
+@media(max-width:640px){
+ body.sheet{overflow:hidden}
+ .shell{padding-top:57px}.page{padding-bottom:104px}.toast{top:66px;z-index:60}
+ .side{position:fixed;top:0;left:0;right:0;z-index:40;padding:9px 16px 10px 8px;background:var(--bg)}
+ .brand{padding:0;gap:8px}
+ .pb{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+ .pb.sq{width:44px;min-height:44px;padding:0;border-color:transparent;background:none;flex:none}.brand .pb.sq{margin:-4px 0}
+ .pb.sq .ic{width:24px;height:24px}
+ .nav{position:fixed;top:0;bottom:0;left:0;z-index:2;width:286px;max-width:86vw;display:flex;flex-direction:column;gap:18px;padding:10px 12px 24px;background:var(--bg);border-right:1px solid var(--frame);overflow-y:auto;transform:translateX(-102%);visibility:hidden;transition:transform .18s ease-out,visibility .18s}
+ .nav-open .nav,.chat-open .asst{transition:transform .18s ease-out}
+ .nav-open .nav{transform:none;visibility:visible}
+ .navh{display:flex;align-items:center;justify-content:space-between;padding-left:12px;font-size:20px;font-weight:700}
+ .ng{display:flex}.ngt{display:block}
+ .nav a{flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;min-height:46px;padding:8px 12px;font-size:17px;line-height:1.25;text-align:left}
+ .nav a .ic{width:22px;height:22px}
+ .badge{position:static;font-size:15px;line-height:22px;min-width:22px}
+ .pbg{position:fixed;inset:0;background:rgb(10 16 24/.5);z-index:44}.side .pbg{z-index:1}
+ .nav-open .side .pbg,.chat-open #asstBg{display:block}
+ .asstb{position:fixed;right:16px;bottom:16px;z-index:35;min-height:56px;padding:0 20px 0 8px;border-radius:28px;background:var(--btn);border-color:var(--btn);color:#fff;font-size:17px;box-shadow:0 4px 16px rgb(18 27 39/.32)}
+ .asstb:hover{background:var(--btn)}.asstb .bot{width:40px;height:40px}.asstb.mini{padding:0 8px;width:56px}.asstb.mini span{display:none}
+ .asst{position:fixed;left:0;right:0;bottom:0;z-index:45;height:min(82vh,680px);height:min(82dvh,680px);margin:0;padding:14px 16px 12px;border:0;border-radius:16px 16px 0 0;background:var(--bg);transform:translateY(102%);visibility:hidden;transition:transform .18s ease-out,visibility .18s}
+ .chat-open .asst{transform:none;visibility:visible}
+ .asst header .bot{width:44px;height:44px}.asst header .pb{margin-left:auto}
+ .log{flex:1 1 auto;max-height:none;min-height:80px;margin:12px 0}
+ .asst details[open]{max-height:32%;overflow-y:auto;flex:none}.asst>.note{margin-top:4px;font-size:14px}
+ .andon{display:none}
+ .mc .act{position:static;margin:2px 0 0;padding:0;border:0;background:none}
+ .next>.sh .ilab{flex:1 1 100%;justify-content:space-between}.next>.sh .ilab select{width:210px}
+ #v-planning .sh .row{flex:1 1 100%}
+
+ /* schedule: the whole day fits the screen, the station name sits above its bar and opens a list of its batches */
+ .gantt{--lw:18px;min-width:0;border-right-width:18px}
+ .ln,.axis .odd{display:none}
+ .axis{font-size:14px}
+ .lane.sg{height:auto;border:0;margin:0 -18px;padding:14px 0 4px;background:var(--bg);z-index:4}.lane.sg span{display:block;position:static}.dn{font-size:12px}
+ .gls{display:block;position:relative;z-index:4;margin:0 -18px;background:var(--bg)}
+ .gls>summary{width:100%;min-height:40px;color:var(--ink);font-size:16px;border-top:1px solid var(--line)}
+ .gls>summary::before{color:var(--blue)}.gls>summary span{margin-left:auto;font-size:14px;font-weight:500;color:var(--mut)}
+ .gls ul{list-style:none;margin:0 0 10px;padding:0 0 0 22px}
+ .gls li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:0 10px;padding:6px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.35}
+ .gls li small{display:block;font-size:14px;color:var(--mut)}
+ .gls li>:first-child{font-variant-numeric:tabular-nums}.gls li.past-b{color:var(--mut)}
+ .lane{border-top:0}.blk{font-size:12px}
+ @container (min-width:31px){.blk .l1{display:block}}
+
+ /* plant map: stages one under the other */
+ .map{padding:16px;overflow:visible}#edges{display:none}
+ .cols{display:flex;flex-direction:column;gap:12px;padding:0;min-width:0}
+ .col+.col::before{content:"\2193";display:block;text-align:center;font-size:24px;line-height:1;color:var(--mut);margin-bottom:8px}
+ .pnx{display:block;font-size:15px;margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}
+ .lgd span:has(i){display:none}
+
+ /* tables: every row becomes a block with its own labels */
+ .scroll{overflow:visible}
+ .scroll table{display:block;min-width:0!important}
+ .scroll :is(tbody,tr,td){display:block}
+ .scroll thead{display:none}
+ .scroll tr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 12px;padding:16px 0;border-bottom:1px solid var(--frame)}
+ .scroll tbody>tr:first-child{padding-top:4px}.scroll tbody>tr:last-child{border-bottom:0;padding-bottom:4px}
+ .scroll td{grid-column:span 3;padding:0!important;border:0!important;min-width:0;white-space:normal;text-align:left!important}
+ .scroll tr.sel{background:var(--blue-s);margin:0 -16px;padding-left:16px;padding-right:16px}.scroll tr.sel td{background:none!important}
+ .scroll td[colspan]{grid-column:1/-1}
+ .scroll td:not([colspan])::before{display:block;font-size:14px;font-weight:500;line-height:1.4;color:var(--mut)}
+ .scroll.tin td>:is(input:not([type=checkbox]),select){width:100%!important;min-height:44px}
+ .scroll td>input[type=checkbox]{width:24px;height:24px;margin:10px 0}#oTab td:nth-child(5){line-height:44px}
+ .scroll.tin .sm{min-width:44px;min-height:44px}
+ .scroll .vl thead{display:block}.scroll .vl thead tr{display:flex;flex-wrap:wrap;gap:0 18px;padding:0 0 6px}
+ .scroll .vl thead tr::before{content:"Sort by";font-size:15px;color:var(--mut);line-height:40px}
+ .scroll .vl th{display:block;padding:0!important;border:0!important}.scroll .vl th:not(:has(button)){display:none}.sorth{min-height:40px}
+ .scroll .vl:has(td[colspan]) thead{display:none}
+
+ #oTab td:nth-child(1),#mTab td:nth-child(1){grid-column:1/6}#oTab td:nth-child(1){font-size:18px;align-self:center}
+ :is(#oTab,#mTab,#pTab) td:last-child:not([colspan]){grid-column:6;grid-row:1;justify-self:end;align-self:end}
+ #oTab td:nth-child(2)::before{content:"Customer"}#oTab td:nth-child(3)::before{content:"Product"}
+ #oTab td:nth-child(4)::before{content:"Quantity"}#oTab td:nth-child(5)::before{content:"Batches"}
+ #oTab td:nth-child(6)::before{content:"Due"}#oTab td:nth-child(7)::before{content:"Priority"}
+ #oTab td:is(:nth-child(4),:nth-child(5),:nth-child(7)){grid-column:span 2}#oTab td:nth-child(7){grid-row:3;grid-column:5/7}#oTab td:nth-child(6){grid-column:1/-1}
+ #oTab td>:is(input,select)[data-o]:not([type=checkbox]){width:100%!important}#oTab .row{flex-wrap:nowrap}#oTab .row select{flex:1;width:auto;min-height:44px;padding:0 8px}
+
+ #pTab td:nth-child(1){grid-column:1;align-self:end;padding-bottom:10px!important}#pTab td:nth-child(2){grid-column:2/6}
+ #pTab td:is(:nth-child(3),:nth-child(4),:nth-child(5)){grid-column:span 2}
+ #pTab td:nth-child(2)::before{content:"Product"}#pTab td:nth-child(3)::before{content:"Batch size"}#pTab td:nth-child(4)::before{content:"Unit"}#pTab td:nth-child(5)::before{content:"Time factor"}
+
+ #mTab td:nth-child(1)::before{content:"Material"}#mTab td:nth-child(2)::before{content:"Unit"}#mTab td:nth-child(3)::before{content:"On hand"}
+ #mTab td:is(:nth-child(4),:nth-child(5)){grid-column:1/-1}#mTab td:nth-child(4)::before{content:"Deliveries today"}#mTab td:nth-child(5)::before{content:"Used at"}
+
+ #stEd td:nth-child(1){grid-column:1;align-self:end;line-height:44px}#stEd td:nth-child(2){grid-column:2/-1}
+ #stEd td:is(:nth-child(3),:nth-child(4),:nth-child(5)){grid-column:span 2;align-self:end}#stEd td:nth-child(6){grid-column:1/-1}
+ #stEd td:nth-child(2)::before{content:"Process"}#stEd td:nth-child(3)::before{content:"Minutes"}#stEd td:nth-child(4)::before{content:"Early by"}#stEd td:nth-child(5)::before{content:"Late by"}
+
+ #cnEd td:nth-child(1)::before{content:"From"}#cnEd td:nth-child(2)::before{content:"To"}#cnEd td:nth-child(3)::before{content:"Type"}
+ #cnEd td:nth-child(4)::before{content:"Transfer (min)"}#cnEd td:nth-child(5)::before{content:"Backup route"}#cnEd td:nth-child(6):not([colspan]){justify-self:end;align-self:end}
+
+ .otab:not(.board) td:nth-child(2)::before{content:"Customer"}.otab:not(.board) td:nth-child(3)::before{content:"Route"}
+ .otab:not(.board) td:nth-child(4)::before{content:"Due"}.otab:not(.board) td:nth-child(5)::before{content:"Finish"}.otab:not(.board) td:nth-child(6)::before{content:"On-time chance"}
+
+ .board td:nth-child(3)::before{content:"Now"}.board td:nth-child(4)::before{content:"Ends"}.board td:nth-child(5)::before{content:"Next"}.board td:nth-child(6)::before{content:"Left today"}
+
+ #dTab td:nth-child(1)::before{content:"Time"}#dTab td:nth-child(2)::before{content:"Stopped"}#dTab td:nth-child(3)::before{content:"For"}#dTab td:nth-child(4)::before{content:"Chosen plan"}
+ #dTab td:nth-child(5)::before{content:"Late orders"}#dTab td:nth-child(6)::before{content:"Overtime"}#dTab td:nth-child(7)::before{content:"Time to decide"}
+
+ #xRef td{grid-column:1/-1}#xRef td:nth-child(2)::before{content:"Columns (required in bold)"}#xRef td:nth-child(3)::before{content:"Example row"}#xRef td{overflow-wrap:anywhere}
+}
 </style>
 </head>
 <body>
 <div class="shell">
  <aside class="side">
-  <div class="brand"><svg class="logo" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect width="28" height="28" rx="7" fill="currentColor"/><path d="M6 9h7M10 14h11M15 19h7" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>FlowShift<button type="button" class="theme" id="theme" role="switch" aria-checked="false" aria-label="Dark theme"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button></div>
-   <nav class="nav" aria-label="Screens">
+  <div class="brand"><button type="button" class="pb sq" id="navB" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><svg class="logo" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect width="28" height="28" rx="7" fill="currentColor"/><path d="M6 9h7M10 14h11M15 19h7" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>FlowShift<button type="button" class="theme" id="theme" role="switch" aria-checked="false" aria-label="Dark theme"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button></div>
+   <div class="pbg" id="navBg"></div>
+   <nav class="nav" id="nav" aria-label="Screens">
+    <div class="pb navh"><span>Menu</span><button type="button" class="pb sq" id="navX" aria-label="Close menu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="ng" role="group" aria-label="Today"><span class="ngt" aria-hidden="true">Today</span>
    <a href="#planning" data-r="planning"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7 13h6M11 17h6"/></svg>Planning</a>
    <a href="#operator" data-r="operator"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10a7 7 0 0 1 14 0M3 10h18M12 3v3.5M7.5 10v1.5a4.5 4.5 0 0 0 9 0V10M4 21.5c.7-3 3.9-4.5 8-4.5s7.3 1.5 8 4.5"/></svg>Operator screens<span class="badge" id="opb" title="Work lists updated" hidden>1</span></a>
@@ -540,8 +643,10 @@ textarea{width:100%;border:1px solid var(--edge);border-radius:8px;background:va
    <section class="box sec next" id="optArea" aria-label="Plan options"></section>
 
   </div>
-  <section class="asst" aria-label="Planning assistant">
-   <header><svg class="bot" viewBox="0 0 48 48" role="img" aria-label="Assistant robot with a hard hat"><use href="#botart"/></svg><div><h2>Planning assistant</h2><p>Tell me when something stops</p></div></header>
+  <button type="button" class="pb asstb" id="asstB" aria-label="Assistant" aria-expanded="false" aria-controls="asst"><svg class="bot" viewBox="0 0 48 48" aria-hidden="true"><use href="#botart"/></svg><span>Assistant</span></button>
+  <div class="pbg" id="asstBg"></div>
+  <section class="asst" id="asst" aria-label="Planning assistant">
+   <header><svg class="bot" viewBox="0 0 48 48" role="img" aria-label="Assistant robot with a hard hat"><use href="#botart"/></svg><div><h2>Planning assistant</h2><p>Tell me when something stops</p></div><button type="button" class="pb sq" id="asstX" aria-label="Close assistant"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
    <div class="log" id="log" aria-live="polite" tabindex="0" aria-label="Messages"></div>
    <form id="f" novalidate>
     <div class="ask"><input id="q" autocomplete="off" placeholder="Filling line 2 is down, 1 hour" aria-label="Message the assistant"><button class="go" type="submit">Send</button></div>
@@ -1162,7 +1267,7 @@ function renderProcess(){
  const vis=S.stF==='all'?sgs:sgs.filter(s=>s.id===S.stF);
  $('cols').innerHTML=vis.map(sg=>{const sts=S.P.stations.filter(s=>s.stage===sg.id);const tot=sts.reduce((a,s)=>a+s.steps.length,0);
   return `<div class="col"><h4>${esc(sg.name)}</h4><div class="cs">${pl(sts.length,'station')} · ${pl(tot,'process','processes')}</div><div class="stack">${sts.map(s=>{const dn=isStop(s.id);
-   return `<button type="button" class="card2${S.sel===s.id?' sel':''}${dn?' down':''}" id="card-${esc(s.id)}" data-s="${esc(s.id)}"><b>${esc(s.name)}</b><span class="m">${s.units>1?s.units+' units · ':''}${stTime(s)} min per batch · ${pl(s.steps.length,'step')}</span><span class="tags">${dn?'<span class="tag r">Stopped</span>':''}${s.co?`<span class="tag">Changeover ${s.co} min</span>`:''}${(s.mat||[]).map(m=>{const M=S.P.materials.find(z=>z.id===m.m);return M?`<span class="tag">${esc(M.name)}</span>`:''}).join('')}</span></button>`}).join('')||'<p class="small mut" style="margin:0">No stations yet</p>'}</div></div>`}).join('');
+   return `<button type="button" class="card2${S.sel===s.id?' sel':''}${dn?' down':''}" id="card-${esc(s.id)}" data-s="${esc(s.id)}"><b>${esc(s.name)}</b><span class="m">${s.units>1?s.units+' units · ':''}${stTime(s)} min per batch · ${pl(s.steps.length,'step')}</span><span class="tags">${dn?'<span class="tag r">Stopped</span>':''}${s.co?`<span class="tag">Changeover ${s.co} min</span>`:''}${(s.mat||[]).map(m=>{const M=S.P.materials.find(z=>z.id===m.m);return M?`<span class="tag">${esc(M.name)}</span>`:''}).join('')}</span>${(x=>x.length?`<span class="pnx"><span class="mut">Goes to:</span> ${x.map(e=>esc(stN(e.to))+(e.backup?' <span class="mut">(backup)</span>':'')).join(', ')}</span>`:'')(S.P.edges.filter(e=>e.from===s.id))}</button>`}).join('')||'<p class="small mut" style="margin:0">No stations yet</p>'}</div></div>`}).join('');
  requestAnimationFrame(drawEdges);
  renderStEd();renderCnEd();
 }
@@ -1252,15 +1357,21 @@ function pros(k,o){
 function lanes(scopeIds){
  const out=[];S.P.stages.forEach(sg=>{const sts=S.P.stations.filter(s=>s.stage===sg.id&&(!scopeIds||scopeIds.has(s.id)));if(!sts.length)return;out.push({sg});sts.forEach(s=>{for(let u=0;u<Math.max(1,s.units);u++)out.push({s,u})})});return out;
 }
+/* phones: the batches of one station as a list, opened from the station name */
+function laneList(L,ops,dns,W){
+ const s=L.s,a=ops.filter(x=>x.st===s.id&&x.u===L.u&&!x.day&&x.s<W).sort((x,y)=>x.s-y.s),k='g-'+esc(s.id)+'-'+L.u,dn=dns.filter(d=>d.kind==='st'&&d.id===s.id);
+ const cut=x=>x.co&&x.s+x.co>=x.e;/* stopped while still changing over: the batch itself never started */
+ const r=a.map(x=>[x.s,`<li${x.ph==='done'?' class="past-b"':''}><span>${hm(cut(x)?x.s:x.s+x.co)}–${hm(x.e)}</span><span><b>${esc(x.b)}</b><small>${esc(pname(x.p))}${cut(x)?'<br>Changeover only, then the station stopped':x.co?`<br>Changeover first, ${dur(x.co)}`:''}${x.bk?'<br>Via backup route':''}</small></span></li>`]).concat(dn.map(d=>[NOW-.1,`<li class="red-t"><span>${hm(NOW)}–${hm(d.e)}</span><b>Stopped</b></li>`])).sort((x,y)=>x[0]-y[0]);
+ return `<details class="gls" data-d="${k}"${OPEN[k]?' open':''}><summary>${esc(s.name)}${s.units>1?' #'+(L.u+1):''}<span>${pl(a.filter(x=>!cut(x)).length,'batch','batches')}</span></summary><ul>${r.map(x=>x[1]).join('')||'<li><span>—</span><span>No batches today</span></li>'}</ul></details>`}
 function gantt(ops,o){
  o=o||{};const W=Math.max(OTE(),SH()+60),pc=t=>(Math.max(0,Math.min(t,W))/W*100).toFixed(2)+'%';
  const ticks=[];for(let t=0;t<=W;t+=60)if(t!==NOW)ticks.push(t);
  const base=o.base,showPast=o.past,dns=o.downs||[];
  const bpath={};if(base)base.forEach(x=>{(bpath[x.b]=bpath[x.b]||new Set()).add(x.st)});
- let g=`<div class="axis">${ticks.map(t=>`<span style="left:${pc(t)}">${hhmm(t)}</span>`).join('')}</div>`;
+ let g=`<div class="axis">${ticks.map(t=>`<span${t%120?' class="odd"':''} style="left:${pc(t)}">${hhmm(t)}</span>`).join('')}</div>`;
  lanes(o.scope).forEach(L=>{
   if(L.sg){g+=`<div class="lane sg"><span>${esc(L.sg.name)}</span></div>`;return}
-  const s=L.s;let h=`<div class="lane"><span class="ln" title="${esc(s.name)}">${esc(s.name)}${s.units>1?' #'+(L.u+1):''}</span>`;
+  const s=L.s;let h=laneList(L,ops,dns,W)+`<div class="lane"><span class="ln" title="${esc(s.name)}">${esc(s.name)}${s.units>1?' #'+(L.u+1):''}</span>`;
   if(showPast)h+=`<div class="past" style="width:${pc(NOW)}"></div>`;
   h+=`<div class="otz" style="left:${pc(SH())};right:0"></div>`;
   ops.filter(x=>x.st===s.id&&x.u===L.u&&!x.day&&x.s<W).forEach(x=>{
@@ -1702,15 +1813,20 @@ function start(d,isReset){
  render();
  if(!S.log.length){S.log=[{who:'ai',html:`Good morning. I\u2019m watching ${esc(S.P.site||'the plant')}. Tell me when something stops, and I\u2019ll prepare three options.`}];const t=Date.now();S.log[0].t=t;if(S.down){S.log.push({who:'op',t,html:`${esc(dnName(S.down))} stopped, about ${dur(S.down.d)}.`});S.log.push({who:'ai',t,html:brief()})}}
  $('chips').innerHTML=chipsFor().map(c=>`<button type="button">${esc(c)}</button>`).join('');
- drawLog();save();phoneNow();if(isReset)toast('Reset to the starting scenario');
+ drawLog();save();if(isReset)toast('Reset to the starting scenario');
 }
-/* phones only: the schedule comes right after the comparison and opens at the current time */
-const PHONE=matchMedia('(max-width:640px)'),ASST=document.querySelector('.asst'),APP=ASST.parentElement;
-const phonePlace=()=>{if(PHONE.matches)$('detArea').before($('andon'),ASST);else if(ASST.parentElement!==APP){APP.append(ASST);APP.after($('andon'))}$('log').scrollTop=1e6};
-const phoneNow=()=>{const n=PHONE.matches&&$('gantt').querySelector('.now');if(n)$('gantt').parentElement.scrollLeft=n.offsetLeft-170};
-if(PHONE.matches)phonePlace();
-PHONE.addEventListener('change',()=>{phonePlace();phoneNow()});
-addEventListener('hashchange',phoneNow);
+/* phones only: the menu slides in from the left, the assistant opens from its button */
+{const PHONE=matchMedia('(max-width:640px)'),SH2={nav:['nav','navB','navX','nav-open'],chat:['asst','asstB','asstX','chat-open']};let cur=null;
+ const close=back=>{if(!cur)return;const [p,b,,c]=SH2[cur];cur=null;document.body.classList.remove(c,'sheet');$(b).setAttribute('aria-expanded','false');$(p).removeAttribute('role');$(p).removeAttribute('aria-modal');if(back)$(b).focus()};
+ const open=n=>{close();cur=n;const [p,b,x,c]=SH2[n];document.body.classList.add(c,'sheet');$(b).setAttribute('aria-expanded','true');$(p).setAttribute('role','dialog');$(p).setAttribute('aria-modal','true');if(n==='chat')$('log').scrollTop=1e6;$(x).focus()};
+ $('navB').addEventListener('click',()=>open('nav'));$('asstB').addEventListener('click',()=>open('chat'));
+ ['navX','navBg','asstX','asstBg'].forEach(i=>$(i).addEventListener('click',()=>close(true)));
+ $('nav').addEventListener('click',e=>{if(e.target.closest('a'))close()});
+ addEventListener('scroll',()=>$('asstB').classList.toggle('mini',scrollY>120),{passive:true});
+ addEventListener('hashchange',()=>close());PHONE.addEventListener('change',()=>close());
+ document.addEventListener('keydown',e=>{if(!cur)return;if(e.key==='Escape'){close(true);return}if(e.key!=='Tab')return;
+  const f=[...$(SH2[cur][0]).querySelectorAll('a,button,input,summary,[tabindex="0"]')].filter(x=>x.getClientRects().length),i=f.indexOf(document.activeElement);
+  if(e.shiftKey?i<=0:i===f.length-1){e.preventDefault();f[e.shiftKey?f.length-1:0].focus()}});}
 let boot=null;try{boot=JSON.parse(localStorage.getItem('flowshift.flow.v1')||'null')}catch(e){}
 try{window.claude?.hot?.ready?window.claude.hot.ready(d=>start(d&&d.P?d:boot)):start(window.claude?.hot?.data?.P?window.claude.hot.data:boot)}catch(e){console.error(e);start(null)}
 }
