@@ -434,6 +434,28 @@ textarea{width:100%;border:1px solid var(--edge);border-radius:8px;background:va
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* phone-only parts: the menu and assistant buttons, the batch lists under each station, the "goes to" line on the map */
 .pb,.pbg,.gls,.pnx{display:none}
+/* phones: the schedule enlarged and turned sideways. Outside the width rule, because a turned phone is wider than 640px */
+#gz{position:fixed;inset:0;z-index:70;background:var(--bg);overflow:hidden}#gz[hidden]{display:none}
+#gz .gzr{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;flex-direction:column}
+@media(orientation:portrait){#gz .gzr{width:100vh;width:100dvh;height:100vw;left:100%;transform-origin:0 0;transform:rotate(90deg)}}
+#gz .gzh{flex:none;display:flex;align-items:center;gap:8px;padding:4px 6px 4px 12px;border-bottom:1px solid var(--line)}
+#gz h2{font-size:18px;white-space:nowrap}
+#gzV{flex:1 1 auto;min-width:0;display:flex;gap:6px;overflow-x:auto;padding:3px}
+#gzV button{flex:none;min-height:40px;padding:0 10px;font-size:15px;white-space:nowrap}
+#gzV button[aria-pressed=true]{background:var(--blue-s);border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue);color:var(--blue-d);font-weight:700}
+@container (min-width:48px){#gzS .blk .l2{display:block}}
+#gzX{flex:none;margin-left:auto;width:44px;min-height:44px;padding:0;display:grid;place-items:center;border-color:transparent;background:none}
+#gzX .ic{width:24px;height:24px}
+#gzS{flex:1 1 auto;min-height:0;overflow-y:auto;padding:0 0 10px 12px}
+#gzS .gantt{--lw:132px;--lh:32px;min-width:0;margin:4px 0 0;border-right-width:26px}
+#gzS .axis .odd{display:block}#gzS .axis{font-size:14px}
+#gzS .gls{display:none}
+#gzS .lane{height:var(--lh);border-top:1px solid var(--line)}
+#gzS .lane.sg{height:0;margin:0;padding:0;border-top:2px solid var(--frame);background:none}#gzS .lane.sg span{display:none}#gzS .lane.sg+.gls+.lane{border-top:0}
+#gzS .ln{display:flex;height:100%;font-size:14px;line-height:1.05}
+#gzS :is(.blk,.su,.buf){top:3px;height:calc(var(--lh) - 11px)}#gzS .blk{font-size:13px;line-height:calc(var(--lh) - 11px)}
+#gzS .tail{top:calc(var(--lh) - 6px)}#gzS .dn{font-size:13px}
+#gzS .plg{margin:8px 12px 0 0;font-size:14px}
 @media(max-width:640px){
  body.sheet{overflow:hidden}
  .shell{padding-top:57px}.page{padding-bottom:104px}.toast{top:66px;z-index:60}
@@ -476,7 +498,8 @@ textarea{width:100%;border:1px solid var(--edge);border-radius:8px;background:va
  .gls li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:0 10px;padding:6px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.35}
  .gls li small{display:block;font-size:14px;color:var(--mut)}
  .gls li>:first-child{font-variant-numeric:tabular-nums}.gls li.past-b{color:var(--mut)}
- .lane{border-top:0}.blk{font-size:12px}
+  .lane{border-top:0}.blk{font-size:12px}
+  .gzb{width:100%;margin-top:12px}.gzb .ic{width:20px;height:20px}
  @container (min-width:31px){.blk .l1{display:block}}
 
  /* plant map: stages one under the other */
@@ -660,6 +683,7 @@ textarea{width:100%;border:1px solid var(--edge);border-radius:8px;background:va
   <section class="box sec next" aria-label="Schedule">
    <div class="sh"><h2 id="plTitle">Today’s schedule</h2><div class="row" style="gap:8px 20px"><label class="ilab" for="riskMode">Time risk <select id="riskMode"><option value="off">Off</option><option value="show">Show on chart</option><option value="buffer">Plan with extra time</option></select></label><label class="ilab" for="scope">Show <select id="scope"></select></label></div></div>
    <div class="vt" id="view"></div>
+   <button type="button" class="pb gzb" data-z="gantt"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg>Enlarge chart</button>
    <div class="scroll"><div class="gantt" id="gantt"></div></div>
    <div class="plg" id="plg"></div>
    <p id="tom" class="note"></p>
@@ -683,7 +707,8 @@ textarea{width:100%;border:1px solid var(--edge);border-radius:8px;background:va
   <div class="row"><label class="ilab" for="infMode">Input to this stage <select id="infMode"><option value="sim">From the upstream plan</option><option value="rate">Estimated average rate</option></select></label>
   <label class="ilab" for="infRate" id="infRateL"><input id="infRate" type="number" min="0.1" max="20" step="0.1" style="width:84px"> batches / hour from <select id="infStart"></select></label></div></div>
   <div class="kp" id="sgKp"></div>
-  <div class="scroll" style="margin-top:16px"><div class="gantt" id="sgGantt"></div></div>
+   <button type="button" class="pb gzb" data-z="sgGantt"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg>Enlarge chart</button>
+   <div class="scroll" style="margin-top:16px"><div class="gantt" id="sgGantt"></div></div>
   <div id="sgUtil" style="margin-top:20px"></div>
  </section>
  <section class="box"><div class="sh"><h2>Where the time goes, stage by stage</h2></div><div id="sgAll"></div>
@@ -1827,6 +1852,26 @@ function start(d,isReset){
  document.addEventListener('keydown',e=>{if(!cur)return;if(e.key==='Escape'){close(true);return}if(e.key!=='Tab')return;
   const f=[...$(SH2[cur][0]).querySelectorAll('a,button,input,summary,[tabindex="0"]')].filter(x=>x.getClientRects().length),i=f.indexOf(document.activeElement);
   if(e.shiftKey?i<=0:i===f.length-1){e.preventDefault();f[e.shiftKey?f.length-1:0].focus()}});}
+/* phones only: the enlarged schedule. Android turns the screen itself; where the browser can't (iPhone), CSS turns the chart */
+{const z=document.createElement('div');z.id='gz';z.hidden=true;z.setAttribute('role','dialog');z.setAttribute('aria-modal','true');z.setAttribute('aria-label','Enlarged schedule');
+ z.innerHTML='<div class="gzr"><div class="gzh"><h2 id="gzT">Schedule</h2><div id="gzV"></div><button type="button" id="gzX" aria-label="Close enlarged chart"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="gzS"><div class="gantt" id="gzG"></div><div class="plg" id="gzL"></div></div></div>';
+ document.body.append(z);let src=null,from=null,y=0,rest=[];
+ const fit=()=>{if(!src)return;const n=$('gzG').querySelectorAll('.lane:not(.sg)').length||1;$('gzG').style.setProperty('--lh',Math.max(26,Math.min(48,Math.floor(($('gzS').clientHeight-68)/n)))+'px')};
+ const draw=()=>{if(!src)return;const v=src==='gantt'&&!$('view').hidden;$('gzT').hidden=v;$('gzV').hidden=!v;$('gzV').innerHTML=v?$('view').innerHTML:'';
+  $('gzG').replaceChildren(...[...$(src).childNodes].map(x=>x.cloneNode(true)));$('gzL').innerHTML=$('plg').innerHTML;fit()};
+ const shut=()=>{if(!src)return;src=null;z.hidden=true;document.body.classList.remove('sheet');rest.forEach(e=>e.inert=false);
+  try{screen.orientation.unlock()}catch(e){}
+  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+  const b=from,back=()=>{if(!src)scrollTo(0,y)};b.focus({preventScroll:true});back();setTimeout(back,350)};
+ const show=async b=>{from=b;y=scrollY;src=b.dataset.z;z.hidden=false;document.body.classList.add('sheet');rest=[...document.body.children].filter(e=>e!==z&&!e.inert);rest.forEach(e=>e.inert=true);draw();$('gzS').scrollTop=0;$('gzX').focus();
+  try{await z.requestFullscreen({navigationUI:'hide'});if(!src){await document.exitFullscreen();return}await screen.orientation.lock('landscape');if(!src)screen.orientation.unlock()}catch(e){}fit()};
+ document.querySelectorAll('.gzb').forEach(b=>b.addEventListener('click',()=>show(b)));
+ $('gzX').addEventListener('click',shut);
+ $('gzV').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)$('view').querySelector(`[data-v="${b.dataset.v}"]`).click()});
+ new MutationObserver(draw).observe($('gantt'),{childList:true,subtree:true,attributes:true});new MutationObserver(draw).observe($('view'),{childList:true,subtree:true,attributes:true});
+ addEventListener('resize',fit);addEventListener('hashchange',shut);
+ document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)shut()});
+ z.addEventListener('keydown',e=>{if(e.key==='Escape')shut()})}
 let boot=null;try{boot=JSON.parse(localStorage.getItem('flowshift.flow.v1')||'null')}catch(e){}
 try{window.claude?.hot?.ready?window.claude.hot.ready(d=>start(d&&d.P?d:boot)):start(window.claude?.hot?.data?.P?window.claude.hot.data:boot)}catch(e){console.error(e);start(null)}
 }
