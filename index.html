@@ -407,6 +407,17 @@ textarea{width:100%;border:1px solid var(--edge);border-radius:8px;background:va
 @media(max-width:640px){
  .box{padding:16px}.box>.sh:first-child{margin:-16px -16px 16px;padding:12px 16px}
  .why dl{grid-template-columns:minmax(0,1fr);gap:0}.why dd{margin-bottom:8px}
+ .side{padding:8px 8px 6px;gap:6px}.brand{font-size:18px}.brand .logo{width:24px;height:24px}
+ .nav a{padding:4px 0}.nav a .ic{width:20px;height:20px}
+ .top{padding:10px 16px;gap:4px 14px}.top>div:first-child{flex:1 1 calc(100% - 110px)}.top h1{font-size:24px}.top .sub,.shift .ic{display:none}
+ .top .meta{display:contents}.top .shift{order:2;font-size:16px}.top .state{order:3;font-size:16px}.top .state:empty{display:none}
+ .gantt{--lw:104px;min-width:640px}
+ .ln,.lane.sg span{position:sticky;left:0;margin-left:calc(-1*var(--lw));width:var(--lw);background:var(--bg);z-index:3}
+ .ln{font-size:14px;line-height:1.05;height:39px;padding-right:6px}.lane.sg span{display:block;top:0;height:27px;line-height:27px}
+ #view{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #view::after,.scroll::before{content:"Swipe sideways to see more \2192";display:block;grid-column:1/-1;font-size:14px;color:var(--mut)}
+ #view+.scroll::before{content:none}
+ .act{margin-left:-16px;margin-right:-16px;padding:10px 16px;z-index:2}
  .tl{grid-template-columns:minmax(0,1fr)}.tl>span{padding-top:0}
  .pres{grid-template-columns:minmax(0,1fr)}
  .fl{grid-template-columns:minmax(0,1fr)}
@@ -415,7 +426,8 @@ textarea{width:100%;border:1px solid var(--edge);border-radius:8px;background:va
  .ot,.ot :is(thead,tbody,tfoot){display:block}
  .ot tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}
  .ot tr>*{border:0!important;padding:8px!important;width:auto!important}
- .ot tr>:first-child{grid-column:1/-1;padding:12px 0 0!important;color:var(--mut)!important}
+ .ot tr>*{padding:4px 8px!important}.why{padding:12px 16px;margin-top:16px}
+ .ot tr>:first-child{grid-column:1/-1;padding:8px 0 0!important;color:var(--mut)!important}
  .ot tr>:first-child:empty{display:none}
  .ot thead b{font-size:16px}
  .ot .best{display:block;margin:0}
@@ -1262,7 +1274,7 @@ function gantt(ops,o){
    h+=`<div class="blk${x.ph==='done'?' done':''}${x.bk?' bk':mv?' mv':''}${x.mw?' mw':''}${fz<100?' ez':''} ${ptex(x.p)}" style="left:${pc(st0)};width:calc(${pc(pe)} - ${pc(st0)});--c:${col};--t:${ptxt(x.p)};--fz:${fz.toFixed(1)}%" title="${esc(x.b)} · ${esc(pname(x.p))}${b?' · '+fq(b.qty)+' '+esc((S.P.products.find(z=>z.id===x.p)||{}).unit||''):''} · ${esc(s.name)} · ${hm(x.s)}–${hm(pe)}${rk?` (could end ${hm(pe-ea)}–${hm(pe+la)})`:''}${x.mw?` · waited ${x.mw} min for material`:''}${x.bk?' · via backup route':''}"><span class="l${nl<=5?1:nl<=7?2:3}">${esc(x.b)}</span></div>`});
   dns.forEach(d=>{if(d.kind==='st'&&d.id===s.id)h+=`<div class="dn" style="left:${pc(NOW)};width:calc(${pc(d.e)} - ${pc(NOW)})" title="Stopped until ${hm(d.e)}">Stopped</div>`});
   g+=h+'</div>'});
- return g+`<div class="now" style="left:calc(150px + (100% - 150px) * ${NOW/W})"><span>Now</span></div>`;
+ return g+`<div class="now" style="left:calc(var(--lw) + (100% - var(--lw)) * ${NOW/W})"><span>Now</span></div>`;
 }
 let RK=null;
 function routeShort(sts){const multi=new Set(S.P.stages.filter(g=>S.P.stations.filter(s=>s.stage===g.id).length>1).map(g=>g.id));
@@ -1690,8 +1702,15 @@ function start(d,isReset){
  render();
  if(!S.log.length){S.log=[{who:'ai',html:`Good morning. I\u2019m watching ${esc(S.P.site||'the plant')}. Tell me when something stops, and I\u2019ll prepare three options.`}];const t=Date.now();S.log[0].t=t;if(S.down){S.log.push({who:'op',t,html:`${esc(dnName(S.down))} stopped, about ${dur(S.down.d)}.`});S.log.push({who:'ai',t,html:brief()})}}
  $('chips').innerHTML=chipsFor().map(c=>`<button type="button">${esc(c)}</button>`).join('');
- drawLog();save();if(isReset)toast('Reset to the starting scenario');
+ drawLog();save();phoneNow();if(isReset)toast('Reset to the starting scenario');
 }
+/* phones only: the schedule comes right after the comparison and opens at the current time */
+const PHONE=matchMedia('(max-width:640px)'),ASST=document.querySelector('.asst'),APP=ASST.parentElement;
+const phonePlace=()=>{if(PHONE.matches)$('detArea').before($('andon'),ASST);else if(ASST.parentElement!==APP){APP.append(ASST);APP.after($('andon'))}$('log').scrollTop=1e6};
+const phoneNow=()=>{const n=PHONE.matches&&$('gantt').querySelector('.now');if(n)$('gantt').parentElement.scrollLeft=n.offsetLeft-170};
+if(PHONE.matches)phonePlace();
+PHONE.addEventListener('change',()=>{phonePlace();phoneNow()});
+addEventListener('hashchange',phoneNow);
 let boot=null;try{boot=JSON.parse(localStorage.getItem('flowshift.flow.v1')||'null')}catch(e){}
 try{window.claude?.hot?.ready?window.claude.hot.ready(d=>start(d&&d.P?d:boot)):start(window.claude?.hot?.data?.P?window.claude.hot.data:boot)}catch(e){console.error(e);start(null)}
 }
