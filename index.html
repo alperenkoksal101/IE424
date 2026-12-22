@@ -560,6 +560,15 @@ textarea{width:100%;border:1px solid var(--edge);border-radius:8px;background:va
 
  #xRef td{grid-column:1/-1}#xRef td:nth-child(2)::before{content:"Columns (required in bold)"}#xRef td:nth-child(3)::before{content:"Example row"}#xRef td{overflow-wrap:anywhere}
 }
+/* ---------- welcome and guided tour ---------- */
+#twel{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:16px;background:rgb(10 16 24/.62);overflow-y:auto}
+.twb{width:min(560px,100%);padding:32px;border-radius:12px;background:var(--bg)}
+.twb h2{font-size:26px;line-height:1.25}.twb p{margin:12px 0 24px;color:var(--mut)}
+#tspot{position:fixed;z-index:80;border-radius:12px;outline:3px solid var(--blue);box-shadow:0 0 0 200vmax rgb(10 16 24/.62);pointer-events:none}
+#tcard{position:fixed;z-index:81;width:min(380px,calc(100vw - 24px));padding:12px 20px 20px;border:1px solid var(--frame);border-radius:12px;background:var(--bg)}
+#tcard p{margin:6px 0 16px}#tcard .row:empty{display:none}
+.tch{display:flex;align-items:center;justify-content:space-between;color:var(--mut);font-size:15px;font-weight:600}.tch button{margin-right:-8px}
+@media(max-width:640px){.twb{padding:24px 20px}.twb .row button{width:100%}#tcard{padding:6px 16px 16px}#tcard p{margin-bottom:12px}}
 </style>
 </head>
 <body>
@@ -584,6 +593,7 @@ textarea{width:100%;border:1px solid var(--edge);border-radius:8px;background:va
    <a href="#import" data-r="import"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18M15 13v5M12.5 15.5L15 18l2.5-2.5"/></svg>Excel import</a>
    <a href="#settings" data-r="settings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="3"/><circle cx="9" cy="17" r="3"/></svg>Settings</a>
     </div>
+   <a href="#planning" id="tourB"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5.5 3.5-5.5 3.5z"/></svg>Guided tour</a>
    </nav>
   <div class="fac" id="fac"></div>
  </aside>
@@ -772,8 +782,8 @@ const TEMPLATES={
   edges:[ed('INT','MX1','pipe',10),ed('INT','MX2','pipe',10),ed('MX1','F1','pipe',5),ed('MX2','F2','pipe',5),ed('MX1','F2','pipe',10,1),ed('MX2','F1','pipe',10,1),
    ed('F1','CP','conveyor',10),ed('F2','CP','conveyor',10),ed('F1','MP','manual',15,1),ed('F2','MP','manual',15,1),ed('CP','PL','conveyor',5),ed('MP','PL','pack',10)],
   products:[{id:'SH',name:'Shampoo 500 ml',batch:2000,unit:'bottles',f:1},{id:'LD',name:'Liquid detergent 1.5 L',batch:2000,unit:'bottles',f:1.15},{id:'HS',name:'Hand soap 300 ml',batch:2000,unit:'bottles',f:.85}],
-  orders:[['O-101','SH',4000,330,'Anatolia Markets',1],['O-102','LD',2000,240,'Aegean Retail',0],['O-103','HS',4000,360,'Export – Balkans',0],['O-104','SH',2000,420,'Thrace Wholesale',0],['O-105','LD',2000,480,'Anatolia Markets',1],['O-106','HS',2000,480,'Aegean Retail',0],['O-107','SH',2000,1680,'Export – Balkans',0]],
-  materials:[{id:'BASE',name:'Surfactant base',unit:'kg',on:7200,arr:[{t:300,q:6000}]},{id:'BOT',name:'Empty bottles',unit:'pcs',on:16000,arr:[{t:300,q:10000}]}]},
+  orders:[['O-099','LD',6000,240,'Aegean Retail',0,[['CP',12],['F1',25],['MX1',20]]],['O-100','SH',6000,240,'Anatolia Markets',0,[['PL',8],['F2',30],['MX2',30]]],['O-101','SH',4000,330,'Anatolia Markets',1],['O-102','LD',2000,240,'Aegean Retail',0],['O-103','HS',4000,360,'Export – Balkans',0],['O-104','SH',2000,420,'Thrace Wholesale',0],['O-105','LD',2000,480,'Anatolia Markets',1],['O-106','HS',2000,480,'Aegean Retail',0],['O-107','SH',2000,1680,'Export – Balkans',0]],
+  materials:[{id:'BASE',name:'Surfactant base',unit:'kg',on:7200,arr:[{t:300,q:6000}]},{id:'BOT',name:'Empty bottles',unit:'pcs',on:20000,arr:[{t:300,q:10000}]}]},
  metal:{name:'Metal parts (press → machine → assemble)',site:'Sample Metal Works',
   stages:[{id:'S1',name:'Pressing'},{id:'S2',name:'Machining'},{id:'S3',name:'Assembly & QC'}],
   stations:[
@@ -785,7 +795,7 @@ const TEMPLATES={
    st('QC','Final inspection','S3',1,0,[['Measuring',10,2,5],['Packing',10,2,5]],[])],
   edges:[ed('P1','C1','pack',10),ed('P2','C2','pack',10),ed('P1','C2','pack',15,1),ed('P2','C1','pack',15,1),ed('C1','AS','manual',10),ed('C2','AS','manual',10),ed('AS','QC','conveyor',5)],
   products:[{id:'BR',name:'Seat rail bracket',batch:500,unit:'pcs',f:1},{id:'MM',name:'Motor mount',batch:500,unit:'pcs',f:1.2},{id:'HB',name:'Hinge bracket',batch:500,unit:'pcs',f:.8}],
-  orders:[['W-201','BR',1000,300,'Marmara Automotive',1],['W-202','MM',500,240,'Anatolia Machinery',0],['W-203','HB',1000,360,'Mediterranean Appliances',0],['W-204','BR',500,480,'Marmara Automotive',1],['W-205','MM',500,480,'Anatolia Machinery',0],['W-206','HB',500,1680,'Mediterranean Appliances',0]],
+  orders:[['W-199','BR',1500,240,'Marmara Automotive',0,[['QC',15],['AS',30],['C2',50]]],['W-200','MM',1000,240,'Anatolia Machinery',0,[['AS',35],['C1',60]]],['W-201','BR',1000,300,'Marmara Automotive',1],['W-202','MM',500,240,'Anatolia Machinery',0],['W-203','HB',1000,360,'Mediterranean Appliances',0],['W-204','BR',500,480,'Marmara Automotive',1],['W-205','MM',500,480,'Anatolia Machinery',0],['W-206','HB',500,1680,'Mediterranean Appliances',0]],
   materials:[{id:'COIL',name:'Steel coil',unit:'t',on:10,arr:[{t:300,q:4}]}]},
  large:null
 };
@@ -798,12 +808,12 @@ function quickBuild(n,k,m,t,par){
 }
 (function(){const q=quickBuild(10,3,10,3,true);TEMPLATES.large={name:'Large plant (10 stations × 10 processes)',site:'Sample Corporate Plant',...q,
  products:[{id:'A',name:'Product A',batch:1000,unit:'units',f:1},{id:'B',name:'Product B',batch:1000,unit:'units',f:1.1}],
- orders:[['L-301','A',1000,420,'Key account',1],['L-302','B',1000,450,'Distributor',0],['L-303','A',2000,480,'Distributor',0],['L-304','B',1000,1680,'Key account',0]],materials:[]}})();
+ orders:[['L-300','A',8000,390,'Distributor',0,[10,9,8,7,6,5,4,3].map(n=>['ST'+n,25])],['L-301','A',1000,420,'Key account',1],['L-302','B',1000,450,'Distributor',0],['L-303','A',2000,480,'Distributor',0],['L-304','B',1000,1680,'Key account',0]],materials:[]}})();
 function loadTemplate(key){
  const T=TEMPLATES[key]||TEMPLATES.food,P=JSON.parse(JSON.stringify({stages:T.stages,stations:T.stations,edges:T.edges,products:T.products,materials:T.materials||[]}));
  P.tpl=key;P.name=T.name;P.site=T.site;
  P.products.forEach((p,i)=>p.color=PCOL[i%PCOL.length]);
- P.orders=T.orders.map(a=>({id:a[0],p:a[1],qty:a[2],due:a[3],cu:a[4],pri:!!a[5]}));
+ P.orders=T.orders.map(a=>({id:a[0],p:a[1],qty:a[2],due:a[3],cu:a[4],pri:!!a[5],...(a[6]?{at:a[6].map(z=>({st:z[0],rem:z[1]}))}:{})}));
  P.inflow={};P.stages.forEach(s=>P.inflow[s.id]={mode:'sim',rate:2,start:0});
  return P;
 }
@@ -837,7 +847,7 @@ function drawProc(rnd,s,b){const k=b.f*b.sc;let d=0;s.steps.forEach(x=>{const t=
 const canRun=(s,b)=>!(s.prod&&s.prod.length)||s.prod.includes(b.p);
 function mkBatches(P){
  const out=[];P.orders.forEach(o=>{const p=P.products.find(x=>x.id===o.p);if(!p||!(o.qty>0))return;const n=Math.max(1,Math.ceil(o.qty/p.batch));
-  for(let k=0;k<n;k++){const q=Math.min(p.batch,o.qty-k*p.batch);out.push({id:n>1?o.id+'/'+(k+1):o.id,o:o.id,p:p.id,f:p.f||1,sc:Math.max(.4,q/p.batch),qty:q,due:o.due,pri:!!o.pri,cu:o.cu})}});
+  for(let k=0;k<n;k++){const q=Math.min(p.batch,o.qty-k*p.batch);out.push({id:n>1?o.id+'/'+(k+1):o.id,o:o.id,p:p.id,f:p.f||1,sc:Math.max(.4,q/p.batch),qty:q,due:o.due,pri:!!o.pri,cu:o.cu,...(o.at&&o.at[k]?{at:o.at[k]}:{})})}});
  return out;
 }
 /* material supply */
@@ -850,22 +860,23 @@ function matTime(m,need,used,from){
 }
 /* ---------- core simulation ----------
  o: {g, fixed:[ops], resume:{bid:{st,t,rem,day,sts}}, down:{kind,id,e}, ot, backup, assign:{bid:[st...]}, release:{bid:t}, t0} */
+/* a batch with b.at was already at that station when the shift began: only its remaining minutes are planned there */
 function simulate(order,o){
  const g=o.g,lim=o.ot?OTE():SH(),U={},used={};
  Object.values(g.ST).forEach(s=>U[s.id]=Array.from({length:Math.max(1,s.units|0)},()=>({t:0,p:null,tt:TOM,tp:null})));
  const ops=[];
  (o.fixed||[]).forEach(x=>{ops.push(x);const u=U[x.st]&&U[x.st][x.u];if(u){if(x.day){u.tt=Math.max(u.tt,x.e);u.tp=x.p}else{u.t=Math.max(u.t,x.e);u.p=x.p}}(x.mu||[]).forEach(z=>used[z.m]=(used[z.m]||0)+z.q)});
  if(o.t0)Object.values(U).forEach(a=>a.forEach(u=>u.t=Math.max(u.t,o.t0)));
- const dns=o.downs||(o.down?[o.down]:[]),stDown=(sid,t)=>{let r=t,ch=true;while(ch){ch=false;for(const d of dns)if(d.kind==='st'&&d.id===sid&&r<d.e){r=d.e;ch=true}}return r},edReady=(eid,t)=>{let r=t;for(const d of dns)if(d.kind==='ed'&&d.id===eid&&r<d.e)r=d.e;return r};
+ const dns=o.downs||(o.down?[o.down]:[]),stDown=(sid,t,len)=>{let r=t,ch=true;while(ch){ch=false;for(const d of dns)if(d.kind==='st'&&d.id===sid&&r<d.e&&(d.s===undefined||r+(len||0)>d.s)){r=d.e;ch=true}}return r},edReady=(eid,t)=>{let r=t;for(const d of dns)if(d.kind==='ed'&&d.id===eid&&r<d.e&&(d.s===undefined||r>=d.s))r=d.e;return r};
  const blocked=[];
  function tryAt(sid,b,arr,dayMin,procOverride){
   const s=g.ST[sid],proc=procOverride??(procOf(s,b)+bufOf(s,b));let best=null;
   if(!procOverride){if(!canRun(s,b))return {blocked:'elig',st:sid};for(const m of s.mat||[])if(matTime(m.m,m.q*b.sc,used[m.m]||0,0)===Infinity)return {blocked:'mat',st:sid,m:m.m}}
   U[sid].forEach((u,ui)=>{
    let c=null;
-   if(dayMin<1&&arr<TOM){let t=stDown(sid,Math.max(arr,u.t));const co=(u.p&&u.p!==b.p&&!procOverride)?(s.co||0):0;
+   if(dayMin<1&&arr<TOM){const len=proc+(s.co||0);let t=stDown(sid,Math.max(arr,u.t),len);const co=(u.p&&u.p!==b.p&&!procOverride)?(s.co||0):0;
     let mw=0;const mats=[];if(!procOverride)for(const m of s.mat||[]){const need=m.q*b.sc*(b.f>0?1:1);const tm=matTime(m.m,need,used[m.m]||0,t);if(tm===Infinity){t=Infinity;break}if(tm>t){mw+=tm-t;t=tm}mats.push({m:m.m,q:need})}
-    if(t!==Infinity){t=stDown(sid,t);c={u:ui,s:t,e:t+co+proc,co,day:0,mw,mats}}
+    if(t!==Infinity){t=stDown(sid,t,len);c={u:ui,s:t,e:t+co+proc,co,day:0,mw,mats}}
     if(!c||c.e>lim)c=null}
    if(!c){const t0=Math.max(u.tt,arr>=TOM?arr:TOM);const co=(u.tp&&u.tp!==b.p&&!procOverride)?(s.co||0):0;const mats=[];if(!procOverride)for(const m of s.mat||[])mats.push({m:m.m,q:m.q*b.sc});c={u:ui,s:t0,e:t0+co+proc,co,day:1,mw:0,mats}}
    if(!best||c.day<best.day||(c.day===best.day&&c.e<best.e))best=c});
@@ -897,6 +908,7 @@ function simulate(order,o){
   if(r&&r.st){cur={st:r.st,e:r.t,day:r.day};si=r.si||0;
    if(r.rem>0){const c=tryAt(r.st,b,stDown(r.st,NOW),r.day,r.rem);const x=commit(r.st,b,c,null,false,r.rem,'new');x.resumed=true;cur={st:r.st,e:x.e,day:x.day}}
    const w=follow();if(w)block(w)}
+  else if(b.at&&g.ST[b.at.st]){const c=tryAt(b.at.st,b,Math.max((o.release&&o.release[b.id])??0,o.t0||0),0,b.at.rem),x=commit(b.at.st,b,c,null,false,b.at.rem);x.resumed=true;cur={st:b.at.st,e:x.e,day:x.day};si=0;const w=follow();if(w)block(w)}
   else{
    /* try the entry stations best-first; if the batch gets stuck further on (no material, or no station allowed for the product), try the next entry */
    const rel=(o.release&&o.release[b.id])??0;const cands=seq?[seq[0]]:g.entry;let why=null;const opts=[];
@@ -941,8 +953,8 @@ function rebuild(){
  NOW=clockNow();
  G=graph(S.P,null);BAT=mkBatches(S.P);BB=Object.fromEntries(BAT.map(b=>[b.id,b]));
  if(S.kept){ORIG=JSON.parse(JSON.stringify(S.kept.ops));ORIG.forEach(x=>x.ph='plan');BLK.set(ORIG,S.kept.blk||[]);OB={};ORIG.forEach(x=>{(OB[x.b]=OB[x.b]||[]).push(x)});Object.values(OB).forEach(a=>a.sort((p,q)=>p.s-q.s));return}
- const K=['bl','lc','lm','tom','co'],run=l=>{const ops=simulate(l,{g:G,backup:false});ops.forEach(x=>x.ph='plan');return {l,ops,m:metrics(ops,ops)}};
- const best=search([[BAT.slice().sort(eddB),0],[BAT.slice().sort((a,b)=>a.p.localeCompare(b.p)||eddB(a,b)),0]],run,K,120);
+ const wip=BAT.filter(b=>b.at),rest=BAT.filter(b=>!b.at),K=['bl','lc','lm','tom','co'],run=l=>{const ops=simulate([...wip,...l],{g:G,backup:false});ops.forEach(x=>x.ph='plan');return {l,ops,m:metrics(ops,ops)}};
+ const best=search([[rest.slice().sort(eddB),0],[rest.slice().sort((a,b)=>a.p.localeCompare(b.p)||eddB(a,b)),0]],run,K,120);
  ORIG=best?best.ops:[];BLK.set(ORIG,best?BLK.get(best.ops)||[]:[]);OB={};ORIG.forEach(x=>{(OB[x.b]=OB[x.b]||[]).push(x)});Object.values(OB).forEach(a=>a.sort((p,q)=>p.s-q.s));
 }
 function options(){
@@ -966,14 +978,14 @@ function options(){
   if(r)resume[b.id]=r;
  });
  const base={g:G,fixed,resume,downs:dws,t0:NOW};
- const pend=BAT.filter(b=>!(resume[b.id]&&resume[b.id].done));
+ const left=BAT.filter(b=>!(resume[b.id]&&resume[b.id].done)),wip=left.filter(b=>b.at),pend=left.filter(b=>!b.at);/* carried-over work keeps its place at the front */
  const byOrig=(a,b)=>(firstStart[a.id]??1e9)-(firstStart[b.id]??1e9),prioR=(a,b)=>(b.pri-a.pri)||eddB(a,b);
  const RF={prio:prioR,edd:eddB,spt:(a,b)=>procSum(a)-procSum(b)||eddB(a,b),fam:(a,b)=>a.p.localeCompare(b.p)||eddB(a,b),orig:byOrig};
  const KB=k=>['bl',...k];
- const wa=simulate(pend.slice().sort(byOrig),Object.assign({},base,{assign,backup:false,ot:false})),cA={ops:wa,m:metrics(wa)};
+ const wa=simulate([...wip,...pend.slice().sort(byOrig)],Object.assign({},base,{assign,backup:false,ot:false})),cA={ops:wa,m:metrics(wa)};
  const st=S.strat||STRAT0;
  function opt(ot,cf){
-  const run=(l,sk)=>{const ops=simulate(l,Object.assign({},base,{ot,backup:cf.move,assign:cf.move?null:assign}));return {l,ops,m:metrics(ops),sk}};
+  const run=(l,sk)=>{const ops=simulate([...wip,...l],Object.assign({},base,{ot,backup:cf.move,assign:cf.move?null:assign}));return {l,ops,m:metrics(ops),sk}};
   const starts=(cf.rules.length?cf.rules:['orig']).map(r=>[pend.slice().sort(RF[r]||byOrig),0]);
   return search(starts,run,KB(cf.obj),cf.ls);
  }
@@ -1010,17 +1022,18 @@ function stageSim(stageId){
  const g=graph(S.P,stageId),inf=S.P.inflow[stageId]||{mode:'sim',rate:2,start:0},rel={};
  const ids=new Set(Object.keys(g.ST));
  let list=BAT.slice();
- if(inf.mode==='rate'){const gap=60/Math.max(.1,inf.rate);list=BAT.slice().sort(eddB);list.forEach((b,i)=>rel[b.id]=Math.round((inf.start||0)+i*gap))}
+ if(inf.mode==='rate'){const gap=60/Math.max(.1,inf.rate);const now=current(),here=b=>!!(b.at&&ids.has(b.at.st));list=BAT.filter(b=>!b.at||now.some(x=>x.b===b.id&&ids.has(x.st))).sort((a,b)=>here(b)-here(a)||eddB(a,b));let i=0;list.forEach(b=>rel[b.id]=here(b)?0:Math.round((inf.start||0)+gap*i++))}
  else{const cur=R&&S.applied?R[S.applied].ops:(R&&S.down?R.A.ops:ORIG);
   BAT.forEach(b=>{const os=cur.filter(x=>x.b===b.id).sort((p,q)=>p.s-q.s);const first=os.find(x=>ids.has(x.st));if(!first){rel[b.id]=null;return}
    const i=os.indexOf(first);if(i===0){rel[b.id]=first.s}else{const pv=os[i-1];const e=S.P.edges.find(z=>z.id===first.via);rel[b.id]=pv.e+(e?e.t:0)}});
   list=list.filter(b=>rel[b.id]!==null&&rel[b.id]!==undefined).sort((a,b)=>rel[a.id]-rel[b.id])}
- const ops=simulate(list,{g,release:rel,backup:false});
+ /* with the upstream plan as input, the stage shows exactly what the plan in force says; a typed-in rate is simulated from the start of the shift */
+ const ops=inf.mode==='rate'?simulate(list,{g,release:rel,backup:false,downs:allDowns().map(d=>({kind:d.kind,id:d.id,s:NOW,e:d.e}))}):current().filter(x=>ids.has(x.st));
  const ent={},ex={};ops.forEach(x=>{ent[x.b]=Math.min(ent[x.b]??1e9,x.s);ex[x.b]=Math.max(ex[x.b]||0,x.e)});
- const lead=Object.keys(ex).map(k=>ex[k]-(rel[k]??ent[k])),wait=Object.keys(ent).map(k=>Math.max(0,ent[k]-(rel[k]??ent[k])));
+ const day=Object.keys(ex).filter(k=>ex[k]<TOM),lead=(day.length?day:Object.keys(ex)).map(k=>ex[k]-(rel[k]??ent[k])),wait=Object.keys(ent).map(k=>Math.max(0,ent[k]-(rel[k]??ent[k])));
  const busy={};ops.forEach(x=>{if(!x.day)busy[x.st]=(busy[x.st]||0)+(x.e-x.s)});
  const util=Object.values(g.ST).map(s=>({s,u:(busy[s.id]||0)/Math.max(1,SH()*s.units)}));
- return {g,ops,rel,lead,wait,util,n:Object.keys(ex).length,last:Math.max(0,...ops.filter(x=>!x.day).map(x=>x.e)),tom:ops.filter(x=>x.day).length};
+ return {g,ops,rel,lead,wait,util,n:Object.keys(ex).length,last:Math.max(0,...ops.filter(x=>!x.day).map(x=>x.e)),tom:new Set(ops.filter(x=>x.day).map(x=>x.b)).size};
 }
 /* ---------- capacity analysis for insights ---------- */
 function stageStats(ops){
@@ -1083,11 +1096,11 @@ const blkText=b=>{const M=b.m&&S.P.materials.find(z=>z.id===b.m);return b.reason
 const pslot=p=>{const i=S.P.products.findIndex(z=>z.id===p),m=i<0?null:/^c(\d+)$/.exec(S.P.products[i].color||'');return m?+m[1]:Math.max(0,i)};
 const pcol=p=>`var(--p${pslot(p)%5})`,ptxt=p=>`var(--pt${pslot(p)%5})`,ptex=p=>['','tx1','tx2'][Math.floor(pslot(p)/5)%3];
 const runNow=(sid,ops)=>!isStop(sid)&&ops.some(x=>x.st===sid&&!x.day&&x.s<=NOW&&x.e>NOW);
-const clock=t=>{if(!t)return '';const d=new Date(t),h=d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});return `<time datetime="${d.toISOString()}">${d.toDateString()===new Date().toDateString()?'':d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+', '}${h}</time>`};
 const pname=p=>{const x=S.P.products.find(z=>z.id===p);return x?x.name:p};
 const riskOn=()=>S.risk&&S.risk.mode!=='off';
+let TOUR=false;/* the guided tour uses its own plant and never overwrites the saved one */
 let SNAP=null;/* the state as last drawn: what Undo goes back to */
-const save=()=>{SNAP=JSON.stringify(S);try{localStorage.setItem('flowshift.flow.v1',SNAP)}catch(e){}try{window.claude?.hot?.snapshot(()=>S)}catch(e){}};
+const save=()=>{SNAP=JSON.stringify(S);if(TOUR)return;try{localStorage.setItem('flowshift.flow.v1',SNAP)}catch(e){}try{window.claude?.hot?.snapshot(()=>S)}catch(e){}};
 const stTime=(s,f=1)=>Math.round(s.steps.reduce((a,x)=>a+x.t,0)*f);
 function uid(p,list){let i=1;while(list.some(x=>x.id===p+i))i++;return p+i}
 /* ---------- view helpers ---------- */
@@ -1156,7 +1169,7 @@ function ordTable(rows,rk){
  const cw=rk?[18,15,20,10,22,15]:[23,20,22,12,23];
  return `<div class="scroll"><table class="otab"><colgroup>${cw.map(w=>`<col style="width:${w}%">`).join('')}</colgroup><thead><tr><th>Order</th><th>Customer</th><th>Route</th><th>Due</th><th>Finish</th>${rk?'<th>On-time chance</th>':''}</tr></thead><tbody>${rows.map(x=>{const q=rk&&rk.byOrd[x.o.id],p=S.P.products.find(z=>z.id===x.o.p),late=x.l>0,risk=!late&&q&&q.p<.8,d=Math.abs(x.d)<1?'':(x.d>0?dur(x.d)+' later':dur(-x.d)+' earlier')+' than planned';
   if(x.blk)return `<tr><td><b>${esc(x.o.id)}</b>${x.o.pri?' <span class="tag">Priority</span>':''}<small>${esc(pname(x.o.p))}, ${fq(x.o.qty)} ${esc(p?p.unit:'')}<br>${pl(x.nb,'batch','batches')}</small></td><td>${esc(x.o.cu||'')}</td><td class="small">${x.blk.st?(x.blk.reason==='mat'?'Needs material at ':'Not allowed on ')+esc(stN(x.blk.st)):'—'}</td><td>${cap(hm(x.o.due))}</td><td><span class="st red-t">${I('warn','s')}${esc(blkText(x.blk))}</span></td>${rk?'<td>—</td>':''}</tr>`;
-  return `<tr><td><b>${esc(x.o.id)}</b>${x.o.pri?' <span class="tag">Priority</span>':''}<small>${esc(pname(x.o.p))}, ${fq(x.o.qty)} ${esc(p?p.unit:'')}<br>${pl(x.nb,'batch','batches')}</small></td><td>${esc(x.o.cu||'')}</td><td class="small">${routeShort(x.sts)}${x.bk?' <span class="tag">backup route</span>':''}${x.mw?` <span class="tag">waited ${x.mw} min for material</span>`:''}</td><td>${cap(hm(x.o.due))}</td><td><b>${cap(hm(x.e))}</b><br><span class="st ${late?'red-t':risk?'amb-t':'grn-t'}">${I(late||risk?'warn':'ok','s')}${late?'Late by '+dur(x.l):risk?'At risk':'On time'}</span><small>Starts ${hm(x.s)} · lead time ${dur(x.e-x.s)}${d?'<br>'+d:''}</small></td>${rk?`<td>${q?`<b>${Math.round(q.p*100)}%</b><small>On a bad day: ${hm(Math.round(q.p90/5)*5)}</small>`:'—'}</td>`:''}</tr>`}).join('')}</tbody></table></div>`;
+  return `<tr><td><b>${esc(x.o.id)}</b>${x.o.pri?' <span class="tag">Priority</span>':''}<small>${esc(pname(x.o.p))}, ${fq(x.o.qty)} ${esc(p?p.unit:'')}<br>${pl(x.nb,'batch','batches')}${x.o.at?', in progress since yesterday':''}</small></td><td>${esc(x.o.cu||'')}</td><td class="small">${routeShort(x.sts)}${x.bk?' <span class="tag">backup route</span>':''}${x.mw?` <span class="tag">waited ${x.mw} min for material</span>`:''}</td><td>${cap(hm(x.o.due))}</td><td><b>${cap(hm(x.e))}</b><br><span class="st ${late?'red-t':risk?'amb-t':'grn-t'}">${I(late||risk?'warn':'ok','s')}${late?'Late by '+dur(x.l):risk?'At risk':'On time'}</span><small>Starts ${hm(x.s)} · lead time ${dur(x.e-x.s)}${d?'<br>'+d:''}</small></td>${rk?`<td>${q?`<b>${Math.round(q.p*100)}%</b><small>On a bad day: ${hm(Math.round(q.p90/5)*5)}</small>`:'—'}</td>`:''}</tr>`}).join('')}</tbody></table></div>`;
 }
 
 /* ---------- planning screen ---------- */
@@ -1221,8 +1234,8 @@ function renderOp(){
  h+=z.dn?`<div class="stat bad">${I('warn')}Stopped · expected back ${hm(stDownE(st.id))}</div>`:z.run?`<div class="stat">${I('okc')}Running</div>`:`<div class="stat idle">${I('idle')}Waiting for the next batch</div>`;
  if(z.dn&&!S.notice)h+=`<p class="st small">${I('ok','s')}The planner can see this stop and is choosing a plan.</p>`;
  if(upd)h+=`<div class="upd"><b>Your work list has changed.</b><br>The planner applied option ${S.notice.k} (${esc(OPT[S.notice.k].n)}). Follow the list below.</div>`;
- if(z.run){const x=z.run,f=BB[x.b]?BB[x.b].f*(BB[x.b].sc||1):1;const el=NOW-x.s-(x.co||0);let acc=0,cur=-1;const stp=st.steps.map((q,i)=>{const t=q.t*f;const r={n:q.n,t,a:acc};acc+=t;if(cur<0&&el<acc)cur=i;return r});if(el<0)cur=-1;
-  const p=Math.round(Math.max(0,NOW-x.s)/Math.max(1,x.e-x.s)*100);
+ if(z.run){const x=z.run,f=BB[x.b]?BB[x.b].f*(BB[x.b].sc||1):1;const dn0=x.resumed&&BB[x.b]?Math.max(0,procOf(st,BB[x.b])-x.proc):0,el=NOW-x.s-(x.co||0)+dn0;let acc=0,cur=-1;const stp=st.steps.map((q,i)=>{const t=q.t*f;const r={n:q.n,t,a:acc};acc+=t;if(cur<0&&el<acc)cur=i;return r});if(el<0)cur=-1;
+  const p=Math.round((Math.max(0,NOW-x.s)+dn0)/Math.max(1,x.e-x.s+dn0)*100);
   h+=`<div class="cur"><span class="mut">Now</span><div class="id">${esc(x.b)}</div><div>${esc(pr(x))}</div><div class="mut">${esc(x.cu||BB[x.b]?.cu||'')} · ends ${hm(x.e)}</div><div class="bar2" role="progressbar" aria-label="Batch progress" aria-valuenow="${Math.min(100,p)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${Math.min(100,p)}%"></i></div><div class="small">${Math.min(100,p)}% done</div>
   ${el<0?`<p class="small" style="margin-top:8px">Changeover in progress, ${dur(-el)} left</p>`:''}<ul class="stp">${stp.map((q,i)=>`<li class="${i<cur?'sdn':i===cur?'snow':''}"><span>${i<cur?'✓':i===cur?'▶':'·'}</span><span>${esc(q.n)} · ${dur(q.t)}</span></li>`).join('')}</ul></div>`}
  h+=`<div><h3>Up next</h3><ul class="q">${z.next.slice(0,5).map(x=>`<li><span><b>${esc(x.b)}</b><small>${esc(pr(x))}${x.co?`<br><span class="amb-t">Changeover first, ${dur(x.co)}</span>`:''}${x.bk?'<br>Via backup route':''}${x.mw?`<br><span class="amb-t">Waits ${dur(x.mw)} for material</span>`:''}</small></span><b>${cap(hm(x.s+(x.co||0)))}</b></li>`).join('')||'<li><span>No more batches today</span></li>'}</ul></div>`;
@@ -1281,7 +1294,7 @@ function renderSettings(){
 }
 
 /* ---------- assistant log ---------- */
-function drawLog(){$('log').innerHTML=S.log.map(l=>`<div class="msg ${l.who}"><span class="who">${l.who==='me'?'You':l.who==='op'?'Station':'<svg class="bot s" aria-hidden="true"><use href="#botart"/></svg>FlowShift'}${clock(l.t)}</span>${l.html}</div>`).join('');$('log').scrollTop=1e6}
+function drawLog(){$('log').innerHTML=S.log.map(l=>`<div class="msg ${l.who}"><span class="who">${l.who==='me'?'You':l.who==='op'?'Station':'<svg class="bot s" aria-hidden="true"><use href="#botart"/></svg>FlowShift'}${l.m===undefined?'':`<time>${hhmm(l.m)}</time>`}</span>${l.html}</div>`).join('');$('log').scrollTop=1e6}
 
 
 /* ---------- PROCESS ---------- */
@@ -1349,7 +1362,7 @@ function dueSel(v,k){const dd=v>=TOM,dv=dd?v-TOM:v;let h='';for(let t=0;t<=600;t
  return `<div class="row" style="flex-wrap:nowrap"><select data-${k}="day" aria-label="Day"><option value="0"${dd?'':' selected'}>Today</option><option value="1"${dd?' selected':''}>Tomorrow</option></select><select data-${k}="time" aria-label="Time">${h}</select></div>`}
 function renderInputs(){
  sortHead('o','<th><span class="sr">Delete</span></th>');
- $('oTab').innerHTML=orderView().map(([o,i])=>{const p=S.P.products.find(x=>x.id===o.p);const nb=p?Math.max(1,Math.ceil(o.qty/p.batch)):0;return `<tr data-i="${i}"><td class="nw"><b>${esc(o.id)}</b></td><td><input data-o="cu" value="${esc(o.cu||'')}" aria-label="Customer"></td>
+ $('oTab').innerHTML=orderView().map(([o,i])=>{const p=S.P.products.find(x=>x.id===o.p);const nb=p?Math.max(1,Math.ceil(o.qty/p.batch)):0;return `<tr data-i="${i}"><td class="nw"><b>${esc(o.id)}</b>${o.at?'<br><small class="mut">From yesterday</small>':''}</td><td><input data-o="cu" value="${esc(o.cu||'')}" aria-label="Customer"></td>
  <td><select data-o="p" aria-label="Product">${S.P.products.map(x=>`<option value="${x.id}"${x.id===o.p?' selected':''}>${esc(x.name)}</option>`).join('')}</select></td><td><input type="number" data-o="qty" min="1" step="100" value="${o.qty}" aria-label="Quantity"> <span class="small mut">${esc(p?p.unit:'')}</span></td><td>${nb}</td><td>${dueSel(o.due,'o')}</td><td class="tc"><input type="checkbox" data-o="pri"${o.pri?' checked':''} aria-label="Priority"></td><td><button type="button" class="sm" data-a="delO" aria-label="Delete order">✕</button></td></tr>`}).join('')||'<tr><td colspan="8" class="mut">No orders</td></tr>';
  $('pTab').innerHTML=S.P.products.map((p,i)=>`<tr data-i="${i}"><td><span class="${ptex(p.id)}" style="display:inline-block;width:14px;height:14px;border-radius:4px;background-color:${pcol(p.id)}"></span></td><td><input data-p="name" value="${esc(p.name)}" aria-label="Product name"></td><td><input type="number" data-p="batch" min="1" value="${p.batch}" aria-label="Batch size"></td><td><input data-p="unit" value="${esc(p.unit)}" style="width:100px" aria-label="Unit"></td><td><input type="number" data-p="f" min="0.1" max="5" step="0.05" value="${p.f}" aria-label="Time factor"></td><td><button type="button" class="sm" data-a="delP" aria-label="Delete product">✕</button></td></tr>`).join('');
  $('mTab').innerHTML=S.P.materials.map((m,i)=>{const at=S.P.stations.filter(s=>(s.mat||[]).some(z=>z.m===m.id));return `<tr data-i="${i}"><td><input data-m="name" value="${esc(m.name)}" aria-label="Material name"></td><td><input data-m="unit" value="${esc(m.unit)}" style="width:70px" aria-label="Unit"></td><td><input type="number" data-m="on" min="0" value="${m.on}" aria-label="On hand"></td>
@@ -1575,7 +1588,7 @@ function planAOA(P,empty){const hmm=t=>{const d=t>=TOM?1:0,x=t-d*TOM+480;return 
   Steps:[['Station ID','Step','Minutes','Early (min)','Late (min)'],...(P0?P0.stations.flatMap(s=>s.steps.map(x=>[s.id,x.n,x.t,x.ea||0,x.la||0])):[['MX1','Mixing',30,5,15]])],
   Connections:[['From','To','Type','Transfer (min)','Backup'],...(P0?P0.edges.map(e=>[e.from,e.to,e.kind,e.t,e.backup?'yes':'no']):[['MX1','F1','pipe',5,'no']])],
   Products:[['Product ID','Product name','Unit','Batch size','Time factor'],...(P0?P0.products.map(p=>[p.id,p.name,p.unit,p.batch,p.f]):[['SH','Shampoo 500 ml','bottles',2000,1]])],
-  Orders:[['Order ID','Customer','Product ID','Quantity','Due day','Due time','Priority'],...(P0?P0.orders.map(o=>[o.id,o.cu,o.p,o.qty,...hmm(o.due),o.pri?'yes':'no']):[['O-101','Anatolia Markets','SH',4000,'today','13:30','yes']])],
+  Orders:[['Order ID','Customer','Product ID','Quantity','Due day','Due time','Priority'],...(P0?P0.orders.filter(o=>!o.at).map(o=>[o.id,o.cu,o.p,o.qty,...hmm(o.due),o.pri?'yes':'no']):[['O-101','Anatolia Markets','SH',4000,'today','13:30','yes']])],
   Materials:[['Material ID','Material name','Unit','On hand','Arrival time','Arrival qty'],...(P0?P0.materials.flatMap(m=>m.arr.length?m.arr.map((a,i)=>[m.id,m.name,m.unit,i?'':m.on,hmm(a.t)[1],a.q]):[[m.id,m.name,m.unit,m.on,'','']]):[['BASE','Surfactant base','kg',7200,'13:00',6000]])]}}
 function downloadBook(empty){const a=document.createElement('a'),u=URL.createObjectURL(writeXlsx(planAOA(S.P,empty)));a.href=u;a.download=empty?'FlowShift empty template.xlsx':'FlowShift plant.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(u),10000);
  toast(empty?'Empty template downloaded':'Template with this plant downloaded');$('xErr').textContent=''}
@@ -1608,7 +1621,7 @@ function showRes(res,out,src){const ok=!res.errors.length&&out;
  $('xRes').scrollIntoView({behavior:'smooth',block:'nearest'})}
 function applyImport(){if(!XPEND)return;const old=clone(S),undo={act:'Undo',fn:()=>{S=old;render();drawLog()}};keepToast=true;const {P,mode,src}=XPEND,XPEND_meta=XPEND.meta;XPEND=null;const keep={dec:S.dec};
  if(mode==='full'){const meta=XPEND_meta||{};P.tpl='import';P.site=meta.site||'Imported plant';P.name=meta.name||src.replace(/\.(xlsx|xls|xlsm|csv|ods)$/i,'');S=Object.assign(fresh('food'),{P,down:null,view:'orig',log:[]});S.dec=keep.dec;location.hash='process';start(null,false);toast(`Plant built from ${src}: ${P.stations.length} stations, ${P.orders.length} orders`,undo)}
- else{const inForceWas=inForce();S.P=P;S.kept=null;S.held=(S.held||[]).filter(validDown);if(S.down&&!validDown(S.down))S.down=null;setDown(S.down);location.hash='planning';render();toast((inForceWas?inForceWas+' was cleared. ':'')+'Updated from '+src,undo)}
+ else{const inForceWas=inForce(),wip=S.P.orders.filter(o=>o.at&&!P.orders.some(x=>x.id===o.id)&&P.products.some(x=>x.id===o.p));P.orders=[...wip,...P.orders];S.P=P;S.kept=null;S.held=(S.held||[]).filter(validDown);if(S.down&&!validDown(S.down))S.down=null;setDown(S.down);location.hash='planning';render();toast((inForceWas?inForceWas+' was cleared. ':'')+'Updated from '+src,undo)}
  $('xRes').hidden=true;$('xFile').value=''}
 function renderImport(){if(!$('xRef').innerHTML)$('xRef').innerHTML=XORDER.map(k=>`<tr><td><b>${XT[k].n}</b></td><td>${XT[k].cols.map(c=>{const h=c[1][0].replace(/\b\w/,x=>x.toUpperCase()).replace(/\bid\b/,'ID');return c[2]?`<b>${esc(h)}</b>`:esc(h)}).join(', ')}</td><td class="small mut">${XT[k].cols.map(c=>esc(String(c[3]))).filter(Boolean).join(' · ')}</td></tr>`).join('')}
 $('xDlCur').addEventListener('click',()=>downloadBook(false));$('xDlEmpty').addEventListener('click',()=>downloadBook(true));
@@ -1637,7 +1650,7 @@ function renderStages(){
  const r=stageSim(g.id),avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
  const bot=r.util.slice().sort((a,b)=>b.u-a.u)[0];
  $('sgKp').innerHTML=[['Batches through this stage',r.n],['Average time in stage',dur(avg(r.lead))],['Average wait before starting',dur(avg(r.wait))],['Stage finishes today\u2019s work',r.tom?`${pl(r.tom,'batch','batches')} left for tomorrow`:hm(r.last)]].map(k=>`<div><span>${k[0]}</span><b>${esc(k[1])}</b></div>`).join('');
- $('sgGantt').innerHTML=gantt(r.ops,{scope:new Set(Object.keys(r.g.ST))});
+ $('sgGantt').innerHTML=gantt(r.ops,{scope:new Set(Object.keys(r.g.ST)),downs:allDowns(),past:allDowns().length>0});
  $('sgUtil').innerHTML=`<h3 style="margin-bottom:10px">Station load in this stage${bot?` · busiest: ${esc(bot.s.name)}`:''}</h3>`+r.util.map(u=>`<div class="ub"><span>${esc(u.s.name)}</span><div><i class="${u.u>.85?'hot':''}" style="width:${Math.min(100,u.u*100)}%"></i></div><span>${Math.round(u.u*100)}%</span></div>`).join('');
  const ss=stageStats(current()),mx=Math.max(1,...ss.map(x=>x.proc+x.trans+x.wait));
  $('sgAll').innerHTML=ss.map(x=>`<div class="sbar"><span>${esc(x.sg.name)}</span><div class="bar" title="Processing ${dur(x.proc)} · transfer ${dur(x.trans)} · waiting ${dur(x.wait)}"><i style="width:${x.proc/mx*100}%;background:var(--blue)"></i><i style="width:${x.trans/mx*100}%;background:var(--die)"></i><i style="width:${x.wait/mx*100}%;background:var(--br)"></i></div><span class="small">${dur(x.proc+x.trans+x.wait)} per batch</span></div>`).join('')+'<p class="note">Average per batch in the current plan. Waiting is time a batch spends queued before a station is free.</p>';
@@ -1701,7 +1714,7 @@ function brief(){
  const line=k=>{const m=R[k].m,bits=[m.lc?pl(m.lc,'late order'):'no late orders'];if(m.tom)bits.push(`${m.tom} to tomorrow`);if(m.moved)bits.push(`${m.moved} rerouted`);if(m.ot)bits.push(`${dur(m.ot)} overtime`);return `<b>${k} · ${OPT[k].n}:</b> ${bits.join(', ')}`};
  const bl=R.A.m.bl?`\n${pl(R.A.m.bl,'order')} cannot be planned (see Insights).`:'';return `<b>${esc(dnName(S.down))}</b> is stopped ${hm(NOW)}–${hm(NOW+S.down.d)}. Three options:\n${line('A')}\n${line('B')}\n${line('C')}${hs}${bl}`;
 }
-function add(who,html){S.log.push({who,html,t:Date.now()});if(S.log.length>40)S.log.shift();drawLog()}
+function add(who,html){S.log.push({who,html,t:Date.now(),m:NOW});if(S.log.length>40)S.log.shift();drawLog()}
 function setDown(d){S.down=d;S.applied=null;S.notice=null;S.view=d?'A':'orig';S.t0=Date.now()}
 /* the applied plan becomes the plan in force: a repair or a new stop starts from it, not from the morning plan */
 function keepApplied(){if(!S.applied||!R||!R[S.applied])return;const ops=R[S.applied].ops;S.kept={ops:JSON.parse(JSON.stringify(ops)),blk:JSON.parse(JSON.stringify(BLK.get(ops)||[])),note:`Option ${S.applied} (${OPT[S.applied].n}) for the ${dnName(S.down)} stop`}}
@@ -1786,7 +1799,7 @@ $('addStage').addEventListener('click',()=>{const id=uid('S',S.P.stages);S.P.sta
 $('addStation').addEventListener('click',()=>{const id=uid('ST',S.P.stations);const sg=S.stF!=='all'?S.stF:(S.P.stages[S.P.stages.length-1]||{}).id;if(!sg){toast('Add a stage first');return}S.P.stations.push({id,name:'New station',stage:sg,units:1,co:0,steps:[{n:'Process 1',t:15,ea:2,la:5}],mat:[]});S.sel=id;procChanged('Station added; connect it below')});
 $('tplLoad').addEventListener('click',()=>{const k=$('tplSel').value,old=S;const keep={dec:S.dec};S=Object.assign(fresh(k),{log:[]});S.dec=keep.dec;start(null,false);toast('Template loaded: '+TEMPLATES[k].name,{act:'Undo',fn:()=>{S=old;render();drawLog()}})});
 $('qbOpen').addEventListener('click',()=>{$('qb').hidden=!$('qb').hidden;$('qbOpen').setAttribute('aria-expanded',!$('qb').hidden)});
-$('qbGo').addEventListener('click',()=>{const q=quickBuild(+$('qbN').value,+$('qbK').value,+$('qbM').value,+$('qbT').value,$('qbP').checked);S.P.stages=q.stages;S.P.stations=q.stations;S.P.edges=q.edges;S.P.inflow={};q.stages.forEach(s=>S.P.inflow[s.id]={mode:'sim',rate:2,start:0});S.P.stations.forEach(s=>s.mat=[]);S.down=null;S.held=[];S.kept=null;S.sel=null;S.stF='all';$('qb').hidden=true;procChanged(`Built ${q.stations.length} stations in ${q.stages.length} stages`)});
+$('qbGo').addEventListener('click',()=>{const q=quickBuild(+$('qbN').value,+$('qbK').value,+$('qbM').value,+$('qbT').value,$('qbP').checked);S.P.stages=q.stages;S.P.stations=q.stations;S.P.edges=q.edges;S.P.orders=S.P.orders.filter(o=>!o.at);S.P.inflow={};q.stages.forEach(s=>S.P.inflow[s.id]={mode:'sim',rate:2,start:0});S.P.stations.forEach(s=>s.mat=[]);S.down=null;S.held=[];S.kept=null;S.sel=null;S.stF='all';$('qb').hidden=true;procChanged(`Built ${q.stations.length} stations in ${q.stages.length} stages`)});
 document.addEventListener('change',e=>{
  const t=e.target;
  if(t.closest('#cols'))return;
@@ -1834,9 +1847,9 @@ $('tlS').addEventListener('click',()=>{tlOpen=!$('tl').open});
 /* live clock: refresh the plan once a minute, but never while someone is typing */
 setInterval(()=>{if(S&&S.cfg&&S.cfg.now==='live'&&!(document.activeElement&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)))render()},60000);
 function start(d,isReset){
- if(d&&d.P&&d.cfg&&d.P.stations){S=Object.assign(fresh(d.P.tpl||'food'),d);if(!Array.isArray(S.held))S.held=[];if(S.cfg.now==null)S.cfg.now=120;if(!['orig','A','B','C'].includes(S.view))S.view=S.down?'A':'orig'}
+ if(d&&d.P&&d.cfg&&d.P.stations){S=Object.assign(fresh(d.P.tpl||'food'),d);/* saved before carried-over work existed and not edited since: use the new sample */if(TEMPLATES[S.P.tpl]&&!S.applied&&!S.kept){const F=loadTemplate(S.P.tpl);if(JSON.stringify(S.P.orders)===JSON.stringify(F.orders.filter(o=>!o.at))){S.P.orders=F.orders;S.P.materials=F.materials;S.log=[]}}if(!Array.isArray(S.held))S.held=[];if(S.cfg.now==null)S.cfg.now=120;if(!['orig','A','B','C'].includes(S.view))S.view=S.down?'A':'orig'}
  render();
- if(!S.log.length){S.log=[{who:'ai',html:`Good morning. I\u2019m watching ${esc(S.P.site||'the plant')}. Tell me when something stops, and I\u2019ll prepare three options.`}];const t=Date.now();S.log[0].t=t;if(S.down){S.log.push({who:'op',t,html:`${esc(dnName(S.down))} stopped, about ${dur(S.down.d)}.`});S.log.push({who:'ai',t,html:brief()})}}
+ if(!S.log.length){S.log=[{who:'ai',html:`Good morning. I\u2019m watching ${esc(S.P.site||'the plant')}. Tell me when something stops, and I\u2019ll prepare three options.`}];const t=Date.now(),m=NOW;Object.assign(S.log[0],{t,m});if(S.down){S.log.push({who:'op',t,m,html:`${esc(dnName(S.down))} stopped, about ${dur(S.down.d)}.`});S.log.push({who:'ai',t,m,html:brief()})}}
  $('chips').innerHTML=chipsFor().map(c=>`<button type="button">${esc(c)}</button>`).join('');
  drawLog();save();if(isReset)toast('Reset to the starting scenario');
 }
@@ -1872,8 +1885,63 @@ function start(d,isReset){
  addEventListener('resize',fit);addEventListener('hashchange',shut);
  document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)shut()});
  z.addEventListener('keydown',e=>{if(e.key==='Escape')shut()})}
+/* ---------- welcome and guided tour ----------
+   The tour runs on its own copy of the sample plant; the user's plant comes back when it ends. */
+let welcome;
+{const KEY='flowshift.tour.v1',mk=(id,h)=>{const d=document.createElement('div');d.id=id;d.hidden=true;d.innerHTML=h;document.body.append(d);return d};
+ const wel=mk('twel',`<div class="twb" role="dialog" aria-modal="true" aria-labelledby="twT" aria-describedby="twP"><h2 id="twT">A station stops. Three plans are ready in seconds.</h2><p id="twP">FlowShift helps small and mid-sized plants re-plan when something breaks. It shows what each plan gives and costs, and you decide. Try it on a sample plant that makes shampoo, detergent and soap.</p><div class="row"><button type="button" class="go" id="twGo">Start the demo (1 min)</button><button type="button" id="twNo">Explore on my own</button></div></div>`);
+ const spot=mk('tspot',''),card=mk('tcard','');card.setAttribute('role','dialog');card.setAttribute('aria-labelledby','tcT');
+ const shell=document.querySelector('.shell');
+ const STEPS=[
+  {r:'planning',t:()=>$('sit'),h:'A normal morning',p:()=>'It is 10:00. Every station has its work list and no order is late.'},
+  {r:'planning',t:()=>$('tiles').querySelector('[data-s="MX1"]'),h:'Now stop a machine',p:()=>'Press Mixing tank 1 to report that it broke down for 90 minutes.',done:()=>!!S.down},
+  {r:'planning',t:()=>$('optArea').querySelector('table'),h:'Three plans, side by side',p:()=>`Waiting for the repair (A) leaves ${pl(R.A.m.lc,'order')} late. Rerouting (B) leaves ${R.B.m.lc}. Rerouting with overtime (C) leaves ${R.C.m.lc}, for ${dur(R.C.m.ot)} of overtime.`},
+  {r:'planning',t:()=>$('optArea').querySelector('[data-a="ap"][data-k="B"]'),h:'You decide',p:()=>'Press Apply B to reroute the batches without overtime.',done:()=>S.applied==='B'},
+  {r:'operator',pre:()=>{S.op='MX2';S.opu=0},t:()=>$('phone'),h:'The floor knows at once',p:()=>'This is the operator\u2019s screen at Mixing tank 2. The new work list is already there, so nobody has to call.'},
+  {r:'report',t:()=>$('kp'),h:'Every decision is recorded',p:()=>'What stopped, which plan was chosen and how fast. Now try it yourself: stop any station you like.'}];
+ let i=-1,old=null,snaps=[],seen=false,back=null;
+ const target=()=>{const t=i<0?null:STEPS[i].t();return t&&t.getClientRects().length?t:null};
+ const place=()=>{const t=target();spot.hidden=!t;if(!t)return;
+  const b=t.getBoundingClientRect(),W=document.documentElement.clientWidth,H=innerHeight,g=14;
+  Object.assign(spot.style,{left:b.left-6+'px',top:b.top-6+'px',width:b.width+12+'px',height:b.height+12+'px'});
+  const cw=card.offsetWidth,ch=card.offsetHeight,cx=x=>Math.max(12,Math.min(W-cw-12,x)),cy=y=>Math.max(12,Math.min(H-ch-12,y));let x,y;
+  if(W<=640){x=(W-cw)/2;y=b.bottom+g+ch>H&&b.top-g-ch>=12?12:H-ch-12}
+  else if(b.bottom+g+ch<=H-12){x=cx(b.left);y=b.bottom+g}
+  else if(b.right+g+cw<=W-12){x=b.right+g;y=cy(b.top)}
+  else if(b.left-g-cw>=12){x=b.left-g-cw;y=cy(b.top)}
+  else if(b.top-g-ch>=12){x=cx(b.left);y=b.top-g-ch}
+  else{x=W-cw-24;y=H-ch-24}
+  card.style.left=x+'px';card.style.top=y+'px'};
+ const show=n=>{i=n;const s=STEPS[i];seen=false;snaps[i]=JSON.stringify(S);if(s.pre)s.pre();
+  if(route()!==s.r)location.hash=s.r;else render();
+  card.innerHTML=`<div class="tch"><span>Step ${i+1} of ${STEPS.length}</span><button type="button" class="quiet" data-t="x">Close tour</button></div><h2 id="tcT">${s.h}</h2><p aria-live="polite">${esc(s.p())}</p><div class="row">${i?'<button type="button" data-t="b">Back</button>':''}${s.done?'':`<button type="button" class="go" data-t="n">${i===STEPS.length-1?'Try it yourself':'Next'}</button>`}</div>`;card.hidden=false};
+ const tick=()=>{if(i<0)return;if(route()!==STEPS[i].r){end();return}
+  if(STEPS[i].done&&STEPS[i].done())show(i+1);
+  const t=target();
+  if(t&&!seen){seen=true;const b=t.getBoundingClientRect(),H=innerHeight;scrollTo({top:Math.max(0,b.top+scrollY-(b.height>H*.45?110:H*.3)),behavior:'instant'});(STEPS[i].done?t:card.querySelector('[data-t="n"]')).focus({preventScroll:true})}
+  if(!$('toast').hidden)toastOff();
+  place();requestAnimationFrame(tick)};
+ const seenIt=()=>{try{localStorage.setItem(KEY,'1')}catch(e){}};
+ const shutW=()=>{wel.hidden=true;shell.inert=false;seenIt()};
+ const begin=()=>{shutW();if(i>=0)return;back=document.activeElement;old=S;TOUR=true;snaps=[];S=fresh('food');S.down=null;S.view='orig';tlWas=null;tlOpen=null;start(null,false);show(0);requestAnimationFrame(tick)};
+ const end=()=>{if(i<0)return;i=-1;TOUR=false;card.hidden=true;spot.hidden=true;S=old;old=null;tlWas=null;tlOpen=null;
+  if(route()!=='planning'){keepToast=true;location.hash='planning'}else render();
+  drawLog();save();scrollTo(0,0);toast('Tour finished. You can start it again from the menu')};
+ welcome=()=>{let k=null;try{k=localStorage.getItem(KEY)}catch(e){}if(k)return;wel.hidden=false;shell.inert=true;$('twGo').focus()};
+ $('twGo').addEventListener('click',begin);
+ $('twNo').addEventListener('click',shutW);
+ wel.addEventListener('keydown',e=>{if(e.key==='Escape')shutW()});
+ $('tourB').addEventListener('click',e=>{e.preventDefault();begin()});
+ card.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;const k=b.dataset.t;
+  if(k==='x'||(k==='n'&&i===STEPS.length-1))end();else if(k==='n')show(i+1);
+  else{S=JSON.parse(snaps[i-1]);tlWas=null;tlOpen=null;drawLog();show(i-1)}});
+ /* during the tour only the card and the highlighted button react */
+ const ok=e=>{if(i<0||card.contains(e.target))return true;const t=target();return !!(STEPS[i].done&&t&&t.contains(e.target))};
+ ['click','mousedown','submit'].forEach(n=>addEventListener(n,e=>{if(!ok(e)){e.preventDefault();e.stopPropagation()}},true));
+ addEventListener('keydown',e=>{if(i<0)return;if(e.key==='Escape'){e.stopPropagation();end()}else if(e.key!=='Tab'&&!ok(e)){e.preventDefault();e.stopPropagation()}},true)}
 let boot=null;try{boot=JSON.parse(localStorage.getItem('flowshift.flow.v1')||'null')}catch(e){}
 try{window.claude?.hot?.ready?window.claude.hot.ready(d=>start(d&&d.P?d:boot)):start(window.claude?.hot?.data?.P?window.claude.hot.data:boot)}catch(e){console.error(e);start(null)}
+welcome();
 }
 </script>
 </body>
